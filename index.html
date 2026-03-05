@@ -41,10 +41,14 @@
 
       .options{display:flex;gap:12px}
       .option{flex:1}
-      input[type=radio]{display:none}
-      label.opt{display:block;padding:10px 12px;border-radius:10px;border:1px solid transparent;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));cursor:pointer;text-align:center;transition:transform .12s ease,box-shadow .12s ease}
-      label.opt:hover{transform:translateY(-4px);box-shadow:0 6px 18px rgba(3,7,18,0.5)}
-      input[type=radio]:checked + span{box-shadow:0 8px 26px rgba(11,27,44,0.6);border:1px solid rgba(255,255,255,0.06)}
+  input[type=radio]{display:none}
+  /* estilo base do botão/label */
+  label.opt{display:block;padding:10px 12px;border-radius:10px;border:1px solid transparent;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));cursor:pointer;text-align:center;transition:transform .12s ease,box-shadow .12s ease,background .12s ease,color .12s ease}
+  label.opt:hover{transform:translateY(-4px);box-shadow:0 6px 18px rgba(3,7,18,0.5)}
+  /* o span dentro do label recebe o estilo ao ser marcado */
+  label.opt span{display:block}
+  /* mesma cor ao clicar (selecionar) — tanto para Verdadeiro quanto para Falso */
+  input[type=radio]:checked + span{background:linear-gradient(90deg,var(--accent),var(--accent-2));color: #fff;padding:8px 10px;border-radius:8px;box-shadow:0 8px 26px rgba(11,27,44,0.6);border:1px solid rgba(255,255,255,0.06)}
 
       .actions{margin-top:18px;display:flex;gap:12px;align-items:center}
       button{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;padding:10px 16px;border:0;border-radius:12px;cursor:pointer;font-weight:600;box-shadow:0 8px 20px rgba(139,92,246,0.16)}
