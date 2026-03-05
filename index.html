@@ -6,103 +6,138 @@
     <title>Prova: Verdadeiro ou Falso — Criacionismo</title>
     <style>
       :root{
-        --bg:#f6f7fb;
-        --card:#ffffff;
-        --accent:#2b6cb0;
-        --muted:#6b7280;
-        --correct:#16a34a;
-        --wrong:#dc2626;
+        --bg-1: #0f172a;
+        --bg-2: #0b1220;
+        --card:#0f172a20;
+        --accent:#8b5cf6;
+        --accent-2:#06b6d4;
+        --muted:#9aa4b2;
+        --text:#e6eef8;
+        --glass: rgba(255,255,255,0.04);
+        --success:#22c55e;
+        --danger:#ef4444;
       }
       *{box-sizing:border-box}
-      body{font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:var(--bg);color:#111}
-      .container{max-width:820px;margin:36px auto;padding:24px}
-      h1{margin:0 0 8px;font-size:1.6rem}
-      .intro{color:var(--muted);margin:0 0 18px}
-      .card{background:var(--card);padding:16px;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+      html,body{height:100%}
+      body{
+        margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(135deg,var(--bg-1),var(--bg-2));color:var(--text);-webkit-font-smoothing:antialiased;
+      }
+      .page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:36px}
+      .wrap{width:100%;max-width:980px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.6);backdrop-filter: blur(6px)}
+      header{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+      .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:20px}
+      h1{margin:0;font-size:1.5rem}
+      .intro{color:var(--muted);margin:6px 0 14px}
+
+      .progress{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden;margin-bottom:18px}
+      .progress > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .35s ease}
+
+      form{display:block}
       .questions{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-      .question{background:var(--card);padding:14px;border-radius:8px;border:1px solid #e6e9ef}
-      .q-title{margin:0 0 8px;font-weight:600}
+      .question{background:var(--glass);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:8px}
+      .q-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+      .q-title{margin:0;font-weight:600}
+      .q-meta{color:var(--muted);font-size:.9rem}
+
       .options{display:flex;gap:12px}
       .option{flex:1}
-      label{display:block;padding:8px;border-radius:6px;border:1px solid transparent;cursor:pointer}
-      input[type=radio]{margin-right:8px}
-      label:hover{background:#f3f6fb}
-      .actions{margin-top:18px;display:flex;gap:10px}
-      button{background:var(--accent);color:#fff;padding:10px 14px;border:0;border-radius:8px;cursor:pointer}
-      button.secondary{background:#64748b}
-      .results{margin-top:20px;padding:14px;border-radius:8px}
-      .result-item{padding:10px;border-radius:6px;margin-bottom:8px}
-      .explain{color:var(--muted);font-size:.95rem;margin-top:6px}
-      .score{font-weight:700}
-      @media (max-width:520px){
+      input[type=radio]{display:none}
+      label.opt{display:block;padding:10px 12px;border-radius:10px;border:1px solid transparent;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));cursor:pointer;text-align:center;transition:transform .12s ease,box-shadow .12s ease}
+      label.opt:hover{transform:translateY(-4px);box-shadow:0 6px 18px rgba(3,7,18,0.5)}
+      input[type=radio]:checked + span{box-shadow:0 8px 26px rgba(11,27,44,0.6);border:1px solid rgba(255,255,255,0.06)}
+
+      .actions{margin-top:18px;display:flex;gap:12px;align-items:center}
+      button{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;padding:10px 16px;border:0;border-radius:12px;cursor:pointer;font-weight:600;box-shadow:0 8px 20px rgba(139,92,246,0.16)}
+      button.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+
+      .results{margin-top:20px;padding:14px;border-radius:12px}
+      .result-item{padding:12px;border-radius:10px;margin-bottom:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-left:6px solid transparent}
+      .result-item.correct{border-left-color:var(--success)}
+      .result-item.wrong{border-left-color:var(--danger)}
+      .explain{color:var(--muted);font-size:.95rem;margin-top:8px}
+
+      .score-big{font-size:1.15rem;font-weight:800}
+
+      @media (max-width:700px){
         .options{flex-direction:column}
+        header{flex-direction:column;align-items:flex-start}
       }
     </style>
   </head>
   <body>
-    <main class="container">
-      <h1>Prova: Verdadeiro ou Falso — Criacionismo</h1>
-      <p class="intro">Responda cada afirmativa com <strong>Verdadeiro</strong> ou <strong>Falso</strong>. Ao enviar, você verá sua pontuação e explicações.</p>
+    <div class="page">
+      <div class="wrap">
+        <header>
+          <div class="logo">V/F</div>
+          <div>
+            <h1>Prova: Verdadeiro ou Falso — Criacionismo</h1>
+            <div class="intro">10 perguntas — responda com Verdadeiro ou Falso. Veja sua pontuação e explicações no final.</div>
+          </div>
+        </header>
 
-      <form id="quizForm" novalidate>
-        <ol id="questionsList" class="questions"></ol>
+        <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
-        <div class="actions">
-          <button type="submit" id="submitBtn">Enviar respostas</button>
-          <button type="button" id="resetBtn" class="secondary">Reiniciar</button>
-        </div>
-      </form>
+        <form id="quizForm" novalidate>
+          <ol id="questionsList" class="questions"></ol>
 
-      <section id="results" class="results" aria-live="polite"></section>
-    </main>
+          <div class="actions">
+            <button type="submit" id="submitBtn">Enviar respostas</button>
+            <button type="button" id="resetBtn" class="secondary">Reiniciar</button>
+            <div style="margin-left:auto;color:var(--muted);font-weight:600" id="bestScore">Melhor: —</div>
+          </div>
+        </form>
+
+        <section id="results" class="results" aria-live="polite"></section>
+      </div>
+    </div>
 
     <script>
-      // Quiz de Verdadeiro/Falso sobre criacionismo (tudo embutido neste arquivo)
       const questions = [
-        {
-          id: 'q1',
-          text: 'O criacionismo defende que a vida e o universo foram criados por uma causa sobrenatural.',
-          correct: true,
-          explanation: 'Sim — a posição criacionista tradicional sustenta que um agente divino ou sobrenatural criou o universo e a vida.'
-        },
-        {
-          id: 'q2',
-          text: 'Todo criacionismo nega qualquer forma de mudança nas especies ao longo do tempo.',
-          correct: false,
-          explanation: 'Não necessariamente — algumas formas de criacionismo aceitam microevolucao (mudancas dentro de uma especie) enquanto rejeitam a macroevolucao longa.'
-        },
-        {
-          id: 'q3',
-          text: 'Criacionismo e sinônimo de rejeição de todos os metodos cientificos.',
-          correct: false,
-          explanation: 'Muitos criacionistas usam metodos cientificos, mas interpretam os dados de acordo com uma perspectiva teologica; nem todos rejeitam a ciencia.'
-        },
-        {
-          id: 'q4',
-          text: 'O design inteligente e sempre identico ao criacionismo tradicional.',
-          correct: false,
-          explanation: 'Design Inteligente compartilha algumas ideias, mas é um movimento separado que tenta usar argumentos de complexidade para inferir um projetista.'
-        },
-        {
-          id: 'q5',
-          text: 'Existem diferentes correntes dentro do criacionismo, como o criacionismo jovem e o criacionismo progressivo.',
-          correct: true,
-          explanation: 'Correto — ha variantes, incluindo criacionismo da Terra jovem, criacionismo progressivo, e criacionismo teista que diferem em cronologia e interpretacao.'
-        }
+        { id: 'q1', text: 'O criacionismo afirma que um agente sobrenatural foi responsável pela origem da vida.', correct: true, explanation: 'Tradicionalmente, o criacionismo sustenta que a causa da vida é um agente sobrenatural ou divino.' },
+        { id: 'q2', text: 'Criacionismo e sempre contrário a toda pesquisa científica.', correct: false, explanation: 'Muitos criacionistas realizam pesquisa científica; divergências surgem na interpretação dos dados.' },
+        { id: 'q3', text: 'Algumas correntes do criacionismo aceitam mudanças dentro de uma espécie (microevolução).', correct: true, explanation: 'Verdade — correntes como o criacionismo teísta podem aceitar microevolução.' },
+        { id: 'q4', text: 'Design Inteligente e identico, em todos os pontos, ao criacionismo jovem da Terra.', correct: false, explanation: 'São movimentos relacionados em objetivos por vezes, mas com bases e táticas diferentes.' },
+        { id: 'q5', text: 'Criacionismo jovem sustenta que a Terra tem apenas milhares de anos.', correct: true, explanation: 'O criacionismo da Terra jovem interpreta registros cronológicos de forma a estimar uma Terra jovem.' },
+        { id: 'q6', text: 'Todos os criacionistas concordam nas mesmas interpretações bíblicas e científicas.', correct: false, explanation: 'Há diversidade: criacionismo progressivo, teísta, jovem, entre outros, com visões distintas.' },
+        { id: 'q7', text: 'Argumentos a favor do design inteligente tentam mostrar que certos sistemas são complexos demais para terem surgido por processos naturais.', correct: true, explanation: 'Sim — esse é um argumento comum no movimento do design inteligente.' },
+        { id: 'q8', text: 'A principal base do criacionismo e sempre exclusivamente científica, sem considerar fé.', correct: false, explanation: 'O criacionismo frequentemente combina interpretações religiosas/teológicas com argumentos sobre evidências.' },
+        { id: 'q9', text: 'Criacionistas nunca aceitam dados de idade geológica ou evidências paleontológicas.', correct: false, explanation: 'Alguns rejeitam interpretações convencionais, mas outros tentam acomodar os dados com interpretações alternativas.' },
+        { id: 'q10', text: 'Estudar criacionismo em contexto histórico e filosófico e útil para entender debates sobre ciência e religião.', correct: true, explanation: 'Verdade — é um tema relevante em história da ciência, filosofia e estudos culturais.' }
       ];
 
       const questionsList = document.getElementById('questionsList');
       const quizForm = document.getElementById('quizForm');
       const resultsEl = document.getElementById('results');
       const resetBtn = document.getElementById('resetBtn');
+      const progressBar = document.getElementById('progressBar');
+      const bestScoreEl = document.getElementById('bestScore');
+
+      const STORAGE_KEY = 'vf_quiz_best';
+
+      function loadBest(){
+        const v = localStorage.getItem(STORAGE_KEY);
+        bestScoreEl.textContent = v ? `Melhor: ${v}` : 'Melhor: —';
+      }
+
+      function saveBest(scoreText){
+        localStorage.setItem(STORAGE_KEY, scoreText);
+        loadBest();
+      }
 
       function createQuestionItem(q, index){
         const li = document.createElement('li');
-        li.className = 'question card';
+        li.className = 'question';
 
+        const top = document.createElement('div');
+        top.className = 'q-top';
         const title = document.createElement('h3');
         title.className = 'q-title';
         title.textContent = `${index + 1}. ${q.text}`;
+        const meta = document.createElement('div');
+        meta.className = 'q-meta';
+        meta.textContent = 'V/F';
+        top.appendChild(title);
+        top.appendChild(meta);
 
         const options = document.createElement('div');
         options.className = 'options';
@@ -119,21 +154,40 @@
           input.value = optText === 'Verdadeiro' ? 'true' : 'false';
 
           const label = document.createElement('label');
+          label.className = 'opt';
           label.htmlFor = id;
+          const span = document.createElement('span');
+          span.textContent = optText;
           label.appendChild(input);
-          label.appendChild(document.createTextNode(optText));
+          label.appendChild(span);
 
           optionWrap.appendChild(label);
           options.appendChild(optionWrap);
         });
 
-        li.appendChild(title);
+        li.appendChild(top);
         li.appendChild(options);
         return li;
       }
 
       function renderQuestions(){
+        questionsList.innerHTML = '';
         questions.forEach((q,i) => questionsList.appendChild(createQuestionItem(q,i)));
+
+        // listen for changes to update progress
+        questions.forEach(q => {
+          const radios = document.getElementsByName(q.id);
+          radios.forEach(r => r.addEventListener('change', updateProgress));
+        });
+        updateProgress();
+      }
+
+      function updateProgress(){
+        const total = questions.length;
+        let answered = 0;
+        questions.forEach(q => { if(document.querySelector(`input[name="${q.id}"]:checked`)) answered++; });
+        const pct = Math.round((answered/total)*100);
+        progressBar.style.width = pct + '%';
       }
 
       function evaluate(formData){
@@ -145,15 +199,7 @@
           const answerBool = answer === 'true' ? true : false;
           const ok = answer !== null && answerBool === q.correct;
           if(ok) correctCount++;
-          feedback.push({
-            id: q.id,
-            text: q.text,
-            answered: answer !== null,
-            correct: ok,
-            expected: q.correct,
-            given: answerBool,
-            explanation: q.explanation
-          });
+          feedback.push({ id: q.id, text: q.text, answered: answer !== null, correct: ok, explanation: q.explanation });
         });
 
         return {score: correctCount, total: questions.length, feedback};
@@ -169,37 +215,40 @@
       resetBtn.addEventListener('click', () => {
         quizForm.reset();
         resultsEl.innerHTML = '';
+        updateProgress();
         window.scrollTo({top:0,behavior:'smooth'});
       });
 
       function showResults({score,total,feedback}){
         resultsEl.innerHTML = '';
         const scoreEl = document.createElement('div');
-        scoreEl.className = 'card result-item';
-        scoreEl.innerHTML = `<div class="score">Pontuação: ${score} / ${total}</div>`;
+        scoreEl.className = 'result-item';
+        scoreEl.innerHTML = `<div class="score-big">Pontuação: ${score} / ${total}</div>`;
         resultsEl.appendChild(scoreEl);
+
+        if(localStorage){
+          const current = `${score}/${total}`;
+          const prev = localStorage.getItem(STORAGE_KEY);
+          if(!prev || score > parseInt(prev.split('/')[0],10)){
+            saveBest(current);
+            const note = document.createElement('div'); note.style.marginTop='8px'; note.style.color='var(--accent-2)'; note.textContent = 'Novo recorde!';
+            resultsEl.appendChild(note);
+          }
+        }
 
         feedback.forEach(f => {
           const item = document.createElement('div');
-          item.className = 'result-item card';
+          item.className = 'result-item ' + (f.correct ? 'correct':'wrong');
           const status = f.correct ? 'Correto' : (f.answered ? 'Incorreto' : 'Não respondida');
-          item.innerHTML = `
-            <div><strong>${status}:</strong> ${f.text}</div>
-            <div class="explain">Explicação: ${f.explanation}</div>
-          `;
-          if(f.correct){
-            item.style.borderLeft = `4px solid var(--correct)`;
-          } else {
-            item.style.borderLeft = `4px solid var(--wrong)`;
-          }
+          item.innerHTML = `<div><strong>${status}:</strong> ${f.text}</div><div class="explain">Explicação: ${f.explanation}</div>`;
           resultsEl.appendChild(item);
         });
 
-        // bring results into view
         resultsEl.scrollIntoView({behavior:'smooth'});
       }
 
       // inicializa
+      loadBest();
       renderQuestions();
     </script>
   </body>
